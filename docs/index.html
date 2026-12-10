@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>매출 리포트 · 2026-09-01 ~ 2026-11-30</title>
+<style>
+:root {
+  --bg: #f4f6fa; --surface: #ffffff; --text: #182031; --text-soft: #4d5668; --muted: #8a93a5;
+  --line: #e3e8f0; --accent: #2f6f5e; --accent-soft: #e6f2ee;
+  --chart-grid: #e6ebf3; --up: #2f855a; --down: #c0392b;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.62; letter-spacing: -.01em; }
+.page { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 20px; }
+header.report {
+  padding: 28px 30px; border-radius: 22px; color: #f4fbf8;
+  background: linear-gradient(135deg, #23493f, #2f6f5e 55%, #3d8a74);
+  box-shadow: 0 18px 40px rgba(20, 60, 50, .18);
+}
+.report__eyebrow { margin: 0 0 6px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+header.report h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.03em; }
+.report__meta { margin: 10px 0 0; font-size: .82rem; opacity: .82; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(20,30,50,.04), 0 6px 18px rgba(20,30,50,.05); }
+.card h2 { margin: 0 0 14px; font-size: 1.02rem; letter-spacing: -.02em; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kpi { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.kpi__label { margin: 0; font-size: .76rem; color: var(--muted); font-weight: 650; }
+.kpi__value { margin: 4px 0 0; font-size: 1.2rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart { width: 100%; height: auto; display: block; }
+.bar { fill: #7fb9a8; }
+.bar--high { fill: var(--down); }
+.bar--medium { fill: #d9a441; }
+.bar--low { fill: #6a87b6; }
+.chart__axis { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--muted); margin-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: #7fb9a8; vertical-align: -1px; }
+.legend .l-high::before { background: var(--down); }
+.legend .l-medium::before { background: #d9a441; }
+.anomalies { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.anomaly { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #fbfcfe; border: 1px solid var(--line); border-left: 3px solid var(--muted); }
+.anomaly--high { border-left-color: var(--down); }
+.anomaly--medium { border-left-color: #d9a441; }
+.anomaly__badge { align-self: flex-start; padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.anomaly--high .anomaly__badge { background: #fdecea; color: var(--down); }
+.anomaly--medium .anomaly__badge { background: #fdf3e2; color: #9a6412; }
+.anomaly strong { font-size: .88rem; }
+.anomaly p { margin: 2px 0 0; font-size: .82rem; color: var(--text-soft); }
+.empty { color: var(--muted); font-size: .86rem; }
+footer { color: var(--muted); font-size: .76rem; text-align: center; }
+@media (max-width: 760px) {
+  .kpis, .grid2 { grid-template-columns: 1fr; }
+  .page { padding: 24px 16px 48px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="report">
+    <p class="report__eyebrow">Monthly Sales Report · 자동 생성</p>
+    <h1>매출 리포트 · 2026-09-01 ~ 2026-11-30</h1>
+    <p class="report__meta">
+      생성 2026-12-10 20:30 · 데이터 data/sales_2026.csv ·
+      판매 1,296행 · 이상 징후 8건
+    </p>
+  </header>
+
+  <section class="kpis"><article class="kpi"><p class="kpi__label">총매출</p><p class="kpi__value">15,556,100원</p></article><article class="kpi"><p class="kpi__label">판매 건수</p><p class="kpi__value">1,296건</p></article><article class="kpi"><p class="kpi__label">판매 수량</p><p class="kpi__value">2,306개</p></article><article class="kpi"><p class="kpi__label">객단가</p><p class="kpi__value">12,003원</p></article><article class="kpi"><p class="kpi__label">기간</p><p class="kpi__value">2026-09-01 ~ 2026-11-30 (91일)</p></article><article class="kpi"><p class="kpi__label">전·후반 매출 변화</p><p class="kpi__value">-4.6%</p></article></section>
+
+  <section class="card">
+    <h2>일별 매출</h2>
+    <svg class="chart" viewBox="0 0 920 260" role="img" aria-label="일별 매출 막대 그래프"><line x1="56" y1="226.0" x2="904" y2="226.0" stroke="var(--chart-grid)" stroke-width="1" /><text x="48" y="230.0" text-anchor="end" class="chart__axis">0만</text><line x1="56" y1="122.0" x2="904" y2="122.0" stroke="var(--chart-grid)" stroke-width="1" /><text x="48" y="126.0" text-anchor="end" class="chart__axis">21만</text><line x1="56" y1="18.0" x2="904" y2="18.0" stroke="var(--chart-grid)" stroke-width="1" /><text x="48" y="22.0" text-anchor="end" class="chart__axis">42만</text><rect class="bar" x="57.5" y="167.6" width="6.3" height="58.4" rx="1.5"><title>2026-09-01 · 119,000원</title></rect><rect class="bar" x="66.8" y="154.4" width="6.3" height="71.6" rx="1.5"><title>2026-09-02 · 146,000원</title></rect><rect class="bar" x="76.1" y="162.9" width="6.3" height="63.1" rx="1.5"><title>2026-09-03 · 128,500원</title></rect><rect class="bar" x="85.4" y="142.0" width="6.3" height="84.0" rx="1.5"><title>2026-09-04 · 171,100원</title></rect><rect class="bar" x="94.8" y="82.9" width="6.3" height="143.1" rx="1.5"><title>2026-09-05 · 291,600원</title></rect><rect class="bar" x="104.1" y="116.4" width="6.3" height="109.6" rx="1.5"><title>2026-09-06 · 223,300원</title></rect><rect class="bar" x="113.4" y="161.3" width="6.3" height="64.7" rx="1.5"><title>2026-09-07 · 131,800원</title></rect><rect class="bar" x="122.7" y="164.4" width="6.3" height="61.6" rx="1.5"><title>2026-09-08 · 125,500원</title></rect><rect class="bar" x="132.0" y="131.6" width="6.3" height="94.4" rx="1.5"><title>2026-09-09 · 192,300원</title></rect><rect class="bar" x="141.4" y="155.1" width="6.3" height="70.9" rx="1.5"><title>2026-09-10 · 144,500원</title></rect><rect class="bar" x="150.7" y="124.5" width="6.3" height="101.5" rx="1.5"><title>2026-09-11 · 206,800원</title></rect><rect class="bar" x="160.0" y="94.8" width="6.3" height="131.2" rx="1.5"><title>2026-09-12 · 267,300원</title></rect><rect class="bar" x="169.3" y="117.0" width="6.3" height="109.0" rx="1.5"><title>2026-09-13 · 222,100원</title></rect><rect class="bar" x="178.6" y="155.8" width="6.3" height="70.2" rx="1.5"><title>2026-09-14 · 143,100원</title></rect><rect class="bar" x="188.0" y="146.0" width="6.3" height="80.0" rx="1.5"><title>2026-09-15 · 163,100원</title></rect><rect class="bar" x="197.3" y="160.2" width="6.3" height="65.8" rx="1.5"><title>2026-09-16 · 134,000원</title></rect><rect class="bar" x="206.6" y="145.9" width="6.3" height="80.1" rx="1.5"><title>2026-09-17 · 163,300원</title></rect><rect class="bar" x="215.9" y="163.5" width="6.3" height="62.5" rx="1.5"><title>2026-09-18 · 127,400원</title></rect><rect class="bar" x="225.2" y="72.0" width="6.3" height="154.0" rx="1.5"><title>2026-09-19 · 313,900원</title></rect><rect class="bar" x="234.5" y="141.0" width="6.3" height="85.0" rx="1.5"><title>2026-09-20 · 173,300원</title></rect><rect class="bar" x="243.9" y="166.7" width="6.3" height="59.3" rx="1.5"><title>2026-09-21 · 120,800원</title></rect><rect class="bar" x="253.2" y="181.3" width="6.3" height="44.7" rx="1.5"><title>2026-09-22 · 91,100원</title></rect><rect class="bar" x="262.5" y="157.9" width="6.3" height="68.1" rx="1.5"><title>2026-09-23 · 138,800원</title></rect><rect class="bar" x="271.8" y="131.1" width="6.3" height="94.9" rx="1.5"><title>2026-09-24 · 193,500원</title></rect><rect class="bar bar--medium" x="281.1" y="226.0" width="6.3" height="1.0" rx="1.5"><title>2026-09-25 · 0원</title></rect><rect class="bar" x="290.5" y="102.2" width="6.3" height="123.8" rx="1.5"><title>2026-09-26 · 252,300원</title></rect><rect class="bar" x="299.8" y="143.8" width="6.3" height="82.2" rx="1.5"><title>2026-09-27 · 167,600원</title></rect><rect class="bar" x="309.1" y="159.9" width="6.3" height="66.1" rx="1.5"><title>2026-09-28 · 134,700원</title></rect><rect class="bar" x="318.4" y="161.0" width="6.3" height="65.0" rx="1.5"><title>2026-09-29 · 132,400원</title></rect><rect class="bar" x="327.7" y="156.2" width="6.3" height="69.8" rx="1.5"><title>2026-09-30 · 142,200원</title></rect><rect class="bar" x="337.1" y="153.6" width="6.3" height="72.4" rx="1.5"><title>2026-10-01 · 147,500원</title></rect><rect class="bar" x="346.4" y="125.4" width="6.3" height="100.6" rx="1.5"><title>2026-10-02 · 205,000원</title></rect><rect class="bar" x="355.7" y="95.3" width="6.3" height="130.7" rx="1.5"><title>2026-10-03 · 266,300원</title></rect><rect class="bar" x="365.0" y="106.9" width="6.3" height="119.1" rx="1.5"><title>2026-10-04 · 242,700원</title></rect><rect class="bar bar--low" x="374.3" y="18.0" width="6.3" height="208.0" rx="1.5"><title>2026-10-05 · 423,900원</title></rect><rect class="bar" x="383.6" y="134.3" width="6.3" height="91.7" rx="1.5"><title>2026-10-06 · 186,800원</title></rect><rect class="bar" x="393.0" y="141.9" width="6.3" height="84.1" rx="1.5"><title>2026-10-07 · 171,400원</title></rect><rect class="bar" x="402.3" y="165.3" width="6.3" height="60.7" rx="1.5"><title>2026-10-08 · 123,800원</title></rect><rect class="bar" x="411.6" y="142.2" width="6.3" height="83.8" rx="1.5"><title>2026-10-09 · 170,800원</title></rect><rect class="bar" x="420.9" y="97.5" width="6.3" height="128.5" rx="1.5"><title>2026-10-10 · 261,800원</title></rect><rect class="bar" x="430.2" y="96.2" width="6.3" height="129.8" rx="1.5"><title>2026-10-11 · 264,600원</title></rect><rect class="bar" x="439.6" y="155.0" width="6.3" height="71.0" rx="1.5"><title>2026-10-12 · 144,600원</title></rect><rect class="bar" x="448.9" y="146.2" width="6.3" height="79.8" rx="1.5"><title>2026-10-13 · 162,600원</title></rect><rect class="bar" x="458.2" y="172.1" width="6.3" height="53.9" rx="1.5"><title>2026-10-14 · 109,800원</title></rect><rect class="bar" x="467.5" y="167.4" width="6.3" height="58.6" rx="1.5"><title>2026-10-15 · 119,400원</title></rect><rect class="bar" x="476.8" y="135.8" width="6.3" height="90.2" rx="1.5"><title>2026-10-16 · 183,900원</title></rect><rect class="bar" x="486.2" y="134.0" width="6.3" height="92.0" rx="1.5"><title>2026-10-17 · 187,400원</title></rect><rect class="bar" x="495.5" y="95.5" width="6.3" height="130.5" rx="1.5"><title>2026-10-18 · 265,900원</title></rect><rect class="bar" x="504.8" y="165.6" width="6.3" height="60.4" rx="1.5"><title>2026-10-19 · 123,000원</title></rect><rect class="bar" x="514.1" y="177.6" width="6.3" height="48.4" rx="1.5"><title>2026-10-20 · 98,600원</title></rect><rect class="bar" x="523.4" y="168.4" width="6.3" height="57.6" rx="1.5"><title>2026-10-21 · 117,300원</title></rect><rect class="bar" x="532.7" y="175.5" width="6.3" height="50.5" rx="1.5"><title>2026-10-22 · 102,900원</title></rect><rect class="bar" x="542.1" y="136.5" width="6.3" height="89.5" rx="1.5"><title>2026-10-23 · 182,500원</title></rect><rect class="bar" x="551.4" y="110.2" width="6.3" height="115.8" rx="1.5"><title>2026-10-24 · 236,100원</title></rect><rect class="bar" x="560.7" y="140.1" width="6.3" height="85.9" rx="1.5"><title>2026-10-25 · 175,100원</title></rect><rect class="bar" x="570.0" y="166.1" width="6.3" height="59.9" rx="1.5"><title>2026-10-26 · 122,000원</title></rect><rect class="bar" x="579.3" y="162.8" width="6.3" height="63.2" rx="1.5"><title>2026-10-27 · 128,800원</title></rect><rect class="bar" x="588.7" y="135.6" width="6.3" height="90.4" rx="1.5"><title>2026-10-28 · 184,200원</title></rect><rect class="bar" x="598.0" y="146.1" width="6.3" height="79.9" rx="1.5"><title>2026-10-29 · 162,900원</title></rect><rect class="bar" x="607.3" y="176.8" width="6.3" height="49.2" rx="1.5"><title>2026-10-30 · 100,300원</title></rect><rect class="bar" x="616.6" y="98.1" width="6.3" height="127.9" rx="1.5"><title>2026-10-31 · 260,700원</title></rect><rect class="bar" x="625.9" y="133.9" width="6.3" height="92.1" rx="1.5"><title>2026-11-01 · 187,700원</title></rect><rect class="bar" x="635.2" y="148.7" width="6.3" height="77.3" rx="1.5"><title>2026-11-02 · 157,600원</title></rect><rect class="bar" x="644.6" y="176.1" width="6.3" height="49.9" rx="1.5"><title>2026-11-03 · 101,600원</title></rect><rect class="bar" x="653.9" y="146.8" width="6.3" height="79.2" rx="1.5"><title>2026-11-04 · 161,500원</title></rect><rect class="bar" x="663.2" y="161.5" width="6.3" height="64.5" rx="1.5"><title>2026-11-05 · 131,400원</title></rect><rect class="bar" x="672.5" y="124.4" width="6.3" height="101.6" rx="1.5"><title>2026-11-06 · 207,000원</title></rect><rect class="bar" x="681.8" y="94.6" width="6.3" height="131.4" rx="1.5"><title>2026-11-07 · 267,800원</title></rect><rect class="bar" x="691.2" y="150.0" width="6.3" height="76.0" rx="1.5"><title>2026-11-08 · 154,800원</title></rect><rect class="bar" x="700.5" y="159.7" width="6.3" height="66.3" rx="1.5"><title>2026-11-09 · 135,100원</title></rect><rect class="bar" x="709.8" y="156.3" width="6.3" height="69.7" rx="1.5"><title>2026-11-10 · 142,100원</title></rect><rect class="bar" x="719.1" y="141.3" width="6.3" height="84.7" rx="1.5"><title>2026-11-11 · 172,700원</title></rect><rect class="bar bar--high" x="728.4" y="208.7" width="6.3" height="17.3" rx="1.5"><title>2026-11-12 · 35,300원</title></rect><rect class="bar" x="737.8" y="140.5" width="6.3" height="85.5" rx="1.5"><title>2026-11-13 · 174,300원</title></rect><rect class="bar" x="747.1" y="117.1" width="6.3" height="108.9" rx="1.5"><title>2026-11-14 · 222,000원</title></rect><rect class="bar" x="756.4" y="110.7" width="6.3" height="115.3" rx="1.5"><title>2026-11-15 · 234,900원</title></rect><rect class="bar" x="765.7" y="162.7" width="6.3" height="63.3" rx="1.5"><title>2026-11-16 · 129,100원</title></rect><rect class="bar" x="775.0" y="125.1" width="6.3" height="100.9" rx="1.5"><title>2026-11-17 · 205,700원</title></rect><rect class="bar" x="784.3" y="178.6" width="6.3" height="47.4" rx="1.5"><title>2026-11-18 · 96,600원</title></rect><rect class="bar" x="793.7" y="175.3" width="6.3" height="50.7" rx="1.5"><title>2026-11-19 · 103,400원</title></rect><rect class="bar" x="803.0" y="147.7" width="6.3" height="78.3" rx="1.5"><title>2026-11-20 · 159,500원</title></rect><rect class="bar" x="812.3" y="106.5" width="6.3" height="119.5" rx="1.5"><title>2026-11-21 · 243,500원</title></rect><rect class="bar" x="821.6" y="121.7" width="6.3" height="104.3" rx="1.5"><title>2026-11-22 · 212,600원</title></rect><rect class="bar" x="830.9" y="168.1" width="6.3" height="57.9" rx="1.5"><title>2026-11-23 · 117,900원</title></rect><rect class="bar" x="840.3" y="160.3" width="6.3" height="65.7" rx="1.5"><title>2026-11-24 · 133,800원</title></rect><rect class="bar" x="849.6" y="148.7" width="6.3" height="77.3" rx="1.5"><title>2026-11-25 · 157,500원</title></rect><rect class="bar" x="858.9" y="131.2" width="6.3" height="94.8" rx="1.5"><title>2026-11-26 · 193,300원</title></rect><rect class="bar" x="868.2" y="147.1" width="6.3" height="78.9" rx="1.5"><title>2026-11-27 · 160,800원</title></rect><rect class="bar" x="877.5" y="92.6" width="6.3" height="133.4" rx="1.5"><title>2026-11-28 · 271,800원</title></rect><rect class="bar" x="886.9" y="147.9" width="6.3" height="78.1" rx="1.5"><title>2026-11-29 · 159,100원</title></rect><rect class="bar" x="896.2" y="161.3" width="6.3" height="64.7" rx="1.5"><title>2026-11-30 · 131,800원</title></rect><text x="56" y="250" class="chart__axis">2026-09-01</text><text x="904" y="250" text-anchor="end" class="chart__axis">2026-11-30</text></svg>
+    <div class="legend">
+      <span>정상</span><span class="l-high">급등·급락</span><span class="l-medium">사분위 이상치</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>매장별 실적</h2>
+      <table><thead><tr><th class="">매장</th><th class="num">매출</th><th class="num">비중</th><th class="num">판매 수량</th></tr></thead><tbody><tr><td class="">강남점</td><td class="num">8,970,500원</td><td class="num">57.7%</td><td class="num">1,324</td></tr><tr><td class="">홍대점</td><td class="num">6,585,600원</td><td class="num">42.3%</td><td class="num">982</td></tr></tbody></table>
+    </section>
+    <section class="card">
+      <h2>카테고리별 실적</h2>
+      <table><thead><tr><th class="">카테고리</th><th class="num">매출</th><th class="num">비중</th><th class="num">판매 수량</th></tr></thead><tbody><tr><td class="">커피</td><td class="num">5,662,500원</td><td class="num">36.4%</td><td class="num">1,138</td></tr><tr><td class="">브런치</td><td class="num">5,660,500원</td><td class="num">36.4%</td><td class="num">463</td></tr><tr><td class="">디저트</td><td class="num">3,383,100원</td><td class="num">21.7%</td><td class="num">652</td></tr><tr><td class="">굿즈</td><td class="num">850,000원</td><td class="num">5.5%</td><td class="num">53</td></tr></tbody></table>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>상위 상품</h2>
+      <table><thead><tr><th class="">상품</th><th class="num">매출</th><th class="num">비중</th><th class="num">판매 수량</th></tr></thead><tbody><tr><td class="">에그베네딕트</td><td class="num">2,314,000원</td><td class="num">14.9%</td><td class="num">178</td></tr><tr><td class="">카페라떼</td><td class="num">2,095,000원</td><td class="num">13.5%</td><td class="num">419</td></tr><tr><td class="">콜드브루</td><td class="num">1,826,000원</td><td class="num">11.7%</td><td class="num">332</td></tr><tr><td class="">아메리카노</td><td class="num">1,741,500원</td><td class="num">11.2%</td><td class="num">387</td></tr><tr><td class="">아보카도 토스트</td><td class="num">1,690,500원</td><td class="num">10.9%</td><td class="num">147</td></tr></tbody></table>
+    </section>
+    <section class="card">
+      <h2>요일별 평균 매출</h2>
+      <table><thead><tr><th class="">요일</th><th class="num">평균 매출</th></tr></thead><tbody><tr><td class="">월</td><td class="num">155,031원</td></tr><tr><td class="">화</td><td class="num">137,777원</td></tr><tr><td class="">수</td><td class="num">148,023원</td></tr><tr><td class="">목</td><td class="num">134,592원</td></tr><tr><td class="">금</td><td class="num">170,783원</td></tr><tr><td class="">토</td><td class="num">257,115원</td></tr><tr><td class="">일</td><td class="num">206,438원</td></tr></tbody></table>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>이상 징후 · 확인 필요 항목</h2>
+    <ul class="anomalies"><li class="anomaly anomaly--high"><span class="anomaly__badge">높음</span><div><strong>읽지 못한 행</strong><p>1건의 행을 건너뛰었습니다. 첫 사례: 수량 값이 비어 있습니다. (205행)</p></div></li><li class="anomaly anomaly--high"><span class="anomaly__badge">높음</span><div><strong>매출 급등</strong><p>2026-10-05 매출 423,900원 — 같은 요일 중간값 131,800원의 3.2배 (이상 점수 12.5)</p></div></li><li class="anomaly anomaly--high"><span class="anomaly__badge">높음</span><div><strong>매출 급락</strong><p>2026-11-12 매출 35,300원 — 같은 요일 중간값 131,400원의 0.3배 (이상 점수 4.1)</p></div></li><li class="anomaly anomaly--medium"><span class="anomaly__badge">보통</span><div><strong>단가가 0원 이하인 행</strong><p>1건 — 서비스 증정인지 입력 오류인지 확인이 필요합니다.</p></div></li><li class="anomaly anomaly--medium"><span class="anomaly__badge">보통</span><div><strong>중복 입력 의심 행</strong><p>1종, 중복 1행 — 같은 날짜·상품·수량·단가가 여러 번 있습니다.</p></div></li><li class="anomaly anomaly--medium"><span class="anomaly__badge">보통</span><div><strong>매출 없는 날</strong><p>2026-09-25 판매 기록이 0건입니다. 휴무일인지 확인해 주세요.</p></div></li><li class="anomaly anomaly--low"><span class="anomaly__badge">낮음</span><div><strong>반품·환불로 보이는 음수 수량</strong><p>1건, 합계 -50,000원. 수량이 음수인 행은 반품으로 집계되어 매출을 줄입니다.</p></div></li><li class="anomaly anomaly--low"><span class="anomaly__badge">낮음</span><div><strong>비정상적으로 큰 수량</strong><p>8건 — 최대 12개 (2026-10-05 강남점 카페라떼). 대량 주문인지 입력 오류인지 확인하세요.</p></div></li></ul>
+  </section>
+
+  <section class="card"><h2>데이터 품질 경고</h2><table><thead><tr><th class="">위치</th><th class="">내용</th><th class="num">수준</th></tr></thead><tbody><tr><td class="">205행</td><td class="">수량 값이 비어 있습니다.</td><td class="num">error</td></tr></tbody></table></section>
+
+  <footer>
+    <p>이 리포트는 <code>reportkit</code> CLI가 원본 판매 데이터에서 자동 생성했습니다. · 데모 데이터</p>
+  </footer>
+</main>
+</body>
+</html>
