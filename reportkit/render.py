@@ -54,7 +54,7 @@ def _kpi_rows(summary: Kpis) -> list[tuple[str, str]]:
         ("판매 건수", f"{summary.transactions:,}건"),
         ("판매 수량", f"{summary.items:,}개"),
         ("객단가", format_won(summary.avg_order)),
-        ("기간", f"{summary.first_day.isoformat()} ~ {summary.last_day.isoformat()} ({summary.days}일)"),
+        ("기간", f"{summary.first_day:%Y-%m-%d} ~ {summary.last_day:%m-%d} ({summary.days}일)"),
         ("전·후반 매출 변화", change),
     ]
 
@@ -137,7 +137,14 @@ def _bar_chart(series: Sequence[tuple[date, int]], anomalies: Sequence[Anomaly])
     plot_h = height - pad_top - pad_bottom
     max_value = max(value for _, value in series) or 1
 
-    severity_by_day = {a.date: a.severity for a in anomalies if a.date}
+    severity_rank = {"high": 0, "medium": 1, "low": 2}
+    severity_by_day: dict[date, str] = {}
+    for anomaly in anomalies:
+        if anomaly.date is None:
+            continue
+        current = severity_by_day.get(anomaly.date)
+        if current is None or severity_rank[anomaly.severity] < severity_rank[current]:
+            severity_by_day[anomaly.date] = anomaly.severity
     bar_step = plot_w / len(series)
     bar_width = max(2.0, bar_step * 0.68)
 
