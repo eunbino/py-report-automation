@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-report-automation"
+version = "1.0.0"
+description = "CSV/JSON 매출 데이터 집계·이상치 탐지·Markdown/HTML 리포트 자동 생성 CLI (표준 라이브러리, 데모)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "서은빈 (eunbino)" }]
+keywords = ["report", "csv", "anomaly-detection", "automation", "cli", "small-business"]
+dependencies = []
+
+[project.scripts]
+reportkit = "reportkit.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["reportkit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
