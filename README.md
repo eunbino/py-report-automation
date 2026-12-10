@@ -16,7 +16,7 @@ Markdown·HTML 리포트를 자동으로 만들어 주는 CLI**입니다.
 
 ## 미리보기
 
-![매출 리포트 HTML](docs/preview.png)
+![매출 리포트 HTML](docs/preview.jpg)
 
 - **HTML 리포트 데모:** https://eunbino.github.io/py-report-automation/
 - Markdown 예시: [`docs/report.md`](docs/report.md)
