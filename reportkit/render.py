@@ -224,7 +224,8 @@ def render_html(dataset: Dataset, anomalies: Sequence[Anomaly], generated_at: da
     quality_html = ""
     if dataset.issues:
         rows = [
-            (f"{issue.row}행" if issue.row else "파일", issue.message, issue.severity)
+            (f"{issue.row}행" if issue.row else "파일", issue.message,
+             "오류" if issue.severity == "error" else "경고")
             for issue in dataset.issues[:12]
         ]
         quality_html = (
@@ -319,7 +320,7 @@ footer {{ color: var(--muted); font-size: .76rem; text-align: center; }}
     <h2>일별 매출</h2>
     {_bar_chart(series, anomalies)}
     <div class="legend">
-      <span>정상</span><span class="l-high">급등·급락</span><span class="l-medium">사분위 이상치</span>
+      <span>정상</span><span class="l-high">이상 징후(급등·급락) 발생일</span>
     </div>
   </section>
 
