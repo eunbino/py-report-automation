@@ -51,19 +51,19 @@ def parse_date(value: Any) -> date:
             return datetime.strptime(text, fmt).date()
         except ValueError:
             continue
-    raise ValueError(f"날짜 형식을 읽을 수 없습니다: {text!r}")
+    raise ValueError(f"could not parse date: {text!r}")
 
 
 def parse_int(value: Any, field_name: str) -> int:
     if value is None or str(value).strip() == "":
-        raise ValueError(f"{field_name} 값이 비어 있습니다.")
+        raise ValueError(f"{field_name} value is empty.")
     text = str(value).strip().replace(",", "").replace("원", "")
     try:
         number = float(text)
     except ValueError as exc:
-        raise ValueError(f"{field_name} 값이 숫자가 아닙니다: {value!r}") from exc
+        raise ValueError(f"{field_name} value is not a number: {value!r}") from exc
     if number != int(number):
-        raise ValueError(f"{field_name} 값이 정수가 아닙니다: {value!r}")
+        raise ValueError(f"{field_name} value is not an integer: {value!r}")
     return int(number)
 
 
@@ -81,17 +81,17 @@ def _check_columns(columns: set[str]) -> None:
         if not any(alias.lower() in columns for alias in ALIASES[name])
     ]
     if missing:
-        raise DataError("필수 컬럼이 없습니다: " + ", ".join(missing))
+        raise DataError("missing required column(s): " + ", ".join(missing))
 
 
 def build_sale(row: dict[str, Any], row_number: int) -> Sale:
     sale_date = parse_date(_pick(row, "date"))
     store = str(_pick(row, "store") or "").strip()
     if not store:
-        raise ValueError("매장명이 비어 있습니다.")
+        raise ValueError("store name is empty.")
     product = str(_pick(row, "product") or "").strip()
     if not product:
-        raise ValueError("상품명이 비어 있습니다.")
+        raise ValueError("product name is empty.")
     category = str(_pick(row, "category") or "").strip() or "기타"
     qty = parse_int(_pick(row, "qty"), "수량")
     unit_price = parse_int(_pick(row, "unit_price"), "단가")
@@ -104,7 +104,7 @@ def load_csv(path: Path) -> Dataset:
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames is None:
-            raise DataError("CSV에 헤더 행이 없습니다.")
+            raise DataError("CSV has no header row.")
         _check_columns({name.strip().lower() for name in reader.fieldnames})
         for offset, row in enumerate(reader, start=2):
             if all((value or "").strip() == "" for value in row.values() if isinstance(value, str)):
@@ -121,18 +121,18 @@ def load_json(path: Path) -> Dataset:
     try:
         payload = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
-        raise DataError(f"JSON 파싱 실패: {exc}") from exc
+        raise DataError(f"JSON parse failed: {exc}") from exc
     rows = payload.get("sales") if isinstance(payload, dict) else payload
     if rows is None and isinstance(payload, dict):
         rows = [payload]
     if not isinstance(rows, list):
-        raise DataError("JSON은 객체 배열 또는 {\"sales\": [...]} 형태여야 합니다.")
+        raise DataError("JSON must be an array of objects or {\"sales\": [...]}.")
     if rows:
         _check_columns({str(key).strip().lower() for key in rows[0]})
 
     for index, row in enumerate(rows, start=1):
         if not isinstance(row, dict):
-            dataset.issues.append(Issue(row=index, message="행이 객체가 아닙니다.", severity="error"))
+            dataset.issues.append(Issue(row=index, message="row is not an object.", severity="error"))
             continue
         try:
             dataset.sales.append(build_sale(row, index))
@@ -144,16 +144,16 @@ def load_json(path: Path) -> Dataset:
 def load_sales(path: str | Path) -> Dataset:
     path = Path(path)
     if not path.exists():
-        raise DataError(f"파일을 찾을 수 없습니다: {path}")
+        raise DataError(f"file not found: {path}")
     suffix = path.suffix.lower()
     if suffix == ".csv":
         dataset = load_csv(path)
     elif suffix == ".json":
         dataset = load_json(path)
     else:
-        raise DataError(f"지원하지 않는 형식입니다: {suffix} (.csv 또는 .json)")
+        raise DataError(f"unsupported format: {suffix} (.csv or .json)")
 
     if not dataset.sales:
-        raise DataError("읽을 수 있는 판매 행이 없습니다. 컬럼 이름과 값을 확인해 주세요.")
+        raise DataError("no readable sales rows found. Check the column names and values.")
     dataset.sales.sort(key=lambda sale: (sale.date, sale.store, sale.product))
     return dataset

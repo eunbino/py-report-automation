@@ -78,7 +78,7 @@ def test_missing_columns_rejected(tmp_path):
     path = write(tmp_path, "sales.csv", "date,store\n2026-12-01,강남점\n")
     with pytest.raises(DataError) as excinfo:
         load_sales(path)
-    assert "필수 컬럼" in str(excinfo.value)
+    assert "missing required column" in str(excinfo.value)
 
 
 def test_json_input(tmp_path):
@@ -104,4 +104,4 @@ def test_file_without_usable_rows(tmp_path):
     path = write(tmp_path, "sales.csv", "date,store,category,product,qty,unit_price\n")
     with pytest.raises(DataError) as excinfo:
         load_sales(path)
-    assert "읽을 수 있는" in str(excinfo.value)
+    assert "no readable sales rows" in str(excinfo.value)

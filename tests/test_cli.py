@@ -55,7 +55,7 @@ def test_report_html_auto_format(tmp_path):
 def test_missing_file_exit_code(tmp_path):
     result = run_cli("summary", "--data", str(tmp_path / "nope.csv"))
     assert result.returncode == 2
-    assert "찾을 수 없습니다" in result.stderr
+    assert "not found" in result.stderr
 
 
 def test_broken_data_exit_code(tmp_path):
@@ -63,7 +63,7 @@ def test_broken_data_exit_code(tmp_path):
     bad.write_text("date,store\n2026-12-01,강남점\n", encoding="utf-8")
     result = run_cli("summary", "--data", str(bad))
     assert result.returncode == 2
-    assert "필수 컬럼" in result.stderr
+    assert "missing required column" in result.stderr
 
 
 def test_report_stdout_when_no_out():

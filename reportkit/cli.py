@@ -30,7 +30,7 @@ def load_dataset(path: str) -> Dataset:
     try:
         return loader.load_sales(path)
     except DataError as exc:
-        print(f"[오류] {exc}", file=sys.stderr)
+        print(f"[error] {exc}", file=sys.stderr)
         raise SystemExit(2)
 
 
@@ -118,26 +118,26 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--data", default=str(DEFAULT_DATA), help="판매 CSV/JSON 경로")
-    common.add_argument("--top", type=int, default=5, help="상위 상품 개수 (기본 5)")
+    common.add_argument("--data", default=str(DEFAULT_DATA), help="path to the sales CSV/JSON file")
+    common.add_argument("--top", type=int, default=5, help="number of top products (default 5)")
 
     parser = argparse.ArgumentParser(
         prog="reportkit",
-        description="CSV/JSON 매출 데이터를 집계·이상치 탐지해 Markdown/HTML 리포트로 만드는 도구 (데모)",
+        description="Aggregate CSV/JSON sales data, detect anomalies and render a Markdown/HTML report (demo)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_summary = sub.add_parser("summary", parents=[common], help="핵심 지표를 터미널에 출력")
+    p_summary = sub.add_parser("summary", parents=[common], help="print KPIs to the terminal")
     p_summary.set_defaults(func=cmd_summary)
 
-    p_anomalies = sub.add_parser("anomalies", parents=[common], help="이상 징후 목록")
-    p_anomalies.add_argument("--json", action="store_true", help="JSON으로 출력")
+    p_anomalies = sub.add_parser("anomalies", parents=[common], help="list detected anomalies")
+    p_anomalies.add_argument("--json", action="store_true", help="print JSON")
     p_anomalies.set_defaults(func=cmd_anomalies)
 
-    p_report = sub.add_parser("report", parents=[common], help="Markdown/HTML 리포트 생성")
-    p_report.add_argument("--out", help="저장 경로 (.md/.html)")
-    p_report.add_argument("--format", choices=["auto", "md", "html"], default="auto", help="출력 형식")
-    p_report.add_argument("--generated-at", type=parse_generated_at, help="생성 시각 (예: '2026-12-10 20:30')")
+    p_report = sub.add_parser("report", parents=[common], help="render a Markdown or HTML report")
+    p_report.add_argument("--out", help="output path (.md/.html)")
+    p_report.add_argument("--format", choices=["auto", "md", "html"], default="auto", help="output format")
+    p_report.add_argument("--generated-at", type=parse_generated_at, help="generated-at timestamp (e.g. '2026-12-10 20:30')")
     p_report.set_defaults(func=cmd_report)
 
     return parser

@@ -1,4 +1,4 @@
-"""reportkit — CSV/JSON 매출 데이터 집계·이상치 탐지·리포트 자동 생성 툴킷 (데모)."""
+"""reportkit — aggregate CSV/JSON sales data, flag anomalies and build reports (demo)."""
 
 from .aggregate import kpis
 from .anomalies import detect

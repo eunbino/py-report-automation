@@ -26,7 +26,7 @@ python3 -m reportkit report --out report.html   # HTML or Markdown by extension
 
 After `pip install .` the `reportkit` command works the same way.
 
-`summary` output (Korean CLI text):
+`summary` output (Korean report labels):
 
 ```
 매출 리포트 요약 · 2026-09-01 ~ 2026-11-30 (91일)
@@ -50,8 +50,6 @@ After `pip install .` the `reportkit` command works the same way.
   !! [높음] 매출 급락
      2026-11-12 매출 35,300원 — 같은 요일 중간값 131,400원의 0.3배 (이상 점수 4.1)
 ```
-
-The full sample is in the [Korean README](README.ko.md#빠르게-돌려보기).
 
 ## Input format
 

@@ -78,7 +78,7 @@ def period_change(sales: Sequence[Sale]) -> float | None:
 
 def kpis(sales: Sequence[Sale]) -> Kpis:
     if not sales:
-        raise ValueError("집계할 판매 데이터가 없습니다.")
+        raise ValueError("no sales data to aggregate.")
     revenue = total_revenue(sales)
     transactions = len(sales)
     items = sum(sale.qty for sale in sales)
@@ -98,7 +98,7 @@ def kpis(sales: Sequence[Sale]) -> Kpis:
 def breakdown(sales: Sequence[Sale], key: str = "store") -> list[Breakdown]:
     """Revenue by ``store``, ``category`` or ``product``, largest first."""
     if key not in ("store", "category", "product"):
-        raise ValueError(f"지원하지 않는 기준입니다: {key}")
+        raise ValueError(f"unsupported dimension: {key}")
     revenue: dict[str, int] = defaultdict(int)
     items: dict[str, int] = defaultdict(int)
     counts: dict[str, int] = defaultdict(int)
