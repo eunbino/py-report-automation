@@ -1,6 +1,5 @@
 # py-report-automation
 
-[Korean](README.ko.md)
 
 A Python CLI that reads a sales CSV/JSON export and turns it into a readable
 report: KPIs, per-store and per-category breakdowns, top products, a weekday
