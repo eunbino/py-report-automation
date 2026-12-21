@@ -1,29 +1,32 @@
-# 파이썬 매출 데이터 정리 & 리포트 자동 생성 툴킷
+# py-report-automation
 
-매장·온라인몰의 **CSV/JSON 판매 데이터를 읽어 집계하고, 이상한 날을 찾아내고,
-Markdown·HTML 리포트를 자동으로 만들어 주는 CLI**입니다.
-매주 엑셀을 열어 피벗을 다시 돌리고 숫자를 손으로 옮겨 적는 일을 없애는 것이 목표입니다.
+매출 CSV/JSON을 읽어 집계하고, 이상한 날을 찾아 Markdown·HTML 리포트를 만드는 Python CLI입니다.
 
-- **의존성 0개** — Python 3.9+ 표준 라이브러리만 사용 (pandas 없이 동작)
-- **한 번에 3가지 출력** — 터미널 요약 / Markdown / 단독 HTML(차트 포함, 외부 파일 없음)
-- **이상치 탐지** — 요일 패턴을 보정한 robust z-score + 반품·중복·단가 오류 검사
-- **깨진 데이터에 강함** — 읽지 못한 행은 줄 번호와 이유를 남기고 리포트에 표시
+## 문제
 
-> **포트폴리오 데모입니다.** 아래 데이터(카페 2개 지점·91일)는 가상이며, 일부러 넣은
-> 오류·급등·급락이 이상치 탐지 결과에 나타납니다.
+매주 엑셀을 열어 피벗을 다시 돌리고 숫자를 손으로 옮겨 적는 작업을 줄이기 위해 만들었습니다.
+POS나 온라인몰 관리자 화면에서 내려받은 파일을 그대로 넣으면 핵심 지표, 매장별·카테고리별 실적,
+상위 상품, 요일별 평균과 이상 징후를 한 번에 정리합니다.
 
----
+## 동작
+
+- Python 3.9 이상 표준 라이브러리만 사용합니다. pandas 같은 외부 의존성은 없습니다.
+- 출력은 터미널 요약, Markdown, 단독 HTML(외부 CSS·JS 없이 인라인 SVG 차트) 세 가지입니다.
+- 이상치 탐지는 요일별 중간값을 기준선으로 한 robust z-score(MAD 기반)와
+  행 단위 검사(반품·중복·0원 단가 등)를 함께 사용합니다.
+- 읽지 못한 행은 줄 번호와 이유를 남기고 리포트에 표시합니다.
+
+> 데모 데이터입니다. 카페 2개 지점·91일치 데이터는 가상이며, 이상치 탐지 결과를 확인할 수 있도록
+> 오류·급등·급락을 일부러 넣었습니다.
 
 ## 미리보기
 
 ![매출 리포트 HTML](docs/preview.jpg)
 
-- **HTML 리포트 데모:** https://eunbino.github.io/py-report-automation/
+- HTML 리포트 데모: https://eunbino.github.io/py-report-automation/
 - Markdown 예시: [`docs/report.md`](docs/report.md)
 
----
-
-## 30초 만에 실행
+## 실행
 
 ```bash
 git clone https://github.com/eunbino/py-report-automation.git
@@ -81,12 +84,12 @@ date,store,category,product,qty,unit_price
 
 | 컬럼 | 필수 | 별칭 예시 |
 | --- | --- | --- |
-| `date` | ✔ | 날짜, 일자, 판매일 (`2026-09-01`, `2026.09.01`, `2026/09/01`) |
-| `store` | ✔ | 매장, 지점 |
+| `date` | 예 | 날짜, 일자, 판매일 (`2026-09-01`, `2026.09.01`, `2026/09/01`) |
+| `store` | 예 | 매장, 지점 |
 | `category` | | 카테고리, 분류 (없으면 `기타`) |
-| `product` | ✔ | 상품, 품목, 메뉴 |
-| `qty` | ✔ | 수량, 판매수량 (음수 = 반품) |
-| `unit_price` | ✔ | 단가, 판매가 (`4500`, `4,500`, `4500원`) |
+| `product` | 예 | 상품, 품목, 메뉴 |
+| `qty` | 예 | 수량, 판매수량 (음수 = 반품) |
+| `unit_price` | 예 | 단가, 판매가 (`4500`, `4,500`, `4500원`) |
 
 매출은 `qty × unit_price`로 계산합니다.
 
@@ -97,21 +100,21 @@ date,store,category,product,qty,unit_price
 | 핵심 지표 | 총매출 · 판매 건수 · 판매 수량 · 객단가 · 기간 · 전·후반 매출 변화 |
 | 매장별 / 카테고리별 | 매출, 비중, 판매 수량 |
 | 상위 상품 | 매출 상위 5개 (`--top`으로 조정) |
-| 요일별 평균 매출 | 무슨 요일에 사람이 오는지 |
+| 요일별 평균 매출 | 요일별 매출 평균 |
 | 이상 징후 | 급등·급락, 휴무일, 반품, 0원 단가, 중복 입력, 읽지 못한 행 |
 | 데이터 품질 | 건너뛴 행의 위치와 이유 |
 
-- **Markdown** — 노션·슬랙·이메일에 그대로 붙여 넣기 좋은 형태
-- **HTML** — 외부 CSS/JS/차트 라이브러리 없이 한 파일로 완결. 일별 매출 막대 그래프(SVG)에
+- Markdown: 노션·슬랙·이메일에 그대로 붙여 넣을 수 있는 형태입니다.
+- HTML: 외부 CSS/JS/차트 라이브러리 없이 한 파일로 완결됩니다. 일별 매출 막대 그래프(SVG)에
   이상치 날짜가 색으로 표시됩니다.
 
-## 이상치 탐지는 어떻게 동작하나
+## 이상치 탐지 방식
 
-매출은 요일마다 다릅니다(주말 ↑, 월요일 ↓). 전체 평균과 비교하면 “토요일”만 계속 이상치로 잡히기 때문에:
+매출은 요일마다 다릅니다(주말이 높고 월요일이 낮음). 전체 평균과 비교하면 토요일만 계속 이상치로 잡히기 때문에:
 
-1. **요일별 중간값**을 기준선으로 잡고,
-2. 기준선에서의 편차를 **MAD 기반 표준편차**(1.4826 × 중간 절대 편차)로 나눠 **robust z-score**를 계산합니다.
-   `|z| ≥ 3.5` 인 날을 급등/급락으로 보고합니다.
+1. 요일별 중간값을 기준선으로 잡고,
+2. 기준선에서의 편차를 MAD 기반 표준편차(1.4826 × 중간 절대 편차)로 나눠 robust z-score를 계산합니다.
+   `|z| ≥ 3.5`인 날을 급등/급락으로 보고합니다.
 3. 평균·표준편차 대신 중간값·MAD를 쓰는 이유는, 하루의 거대한 매출이 평균을 끌어올려
    정작 찾아야 할 그날을 가리기 때문입니다.
 
@@ -138,7 +141,7 @@ date,store,category,product,qty,unit_price
 
 CSV를 내려받는 단계만 자동화하면(예: POS·쇼핑몰 관리자 엑셀 내보내기) 리포트까지 사람 손이 필요 없습니다.
 
-## 프로젝트 구조
+## 구조
 
 ```
 py-report-automation/
@@ -163,18 +166,18 @@ python3 -m pytest
 ```
 
 ```
-40 passed in 0.9s
+40 passed
 ```
 
 테스트가 확인하는 것: 날짜·숫자 형식과 한글 헤더, 깨진 행의 줄 번호 보고,
 일별 시계열의 빈 날 채우기, KPI·비중·요일 프로필 계산, 요일 리듬이 이상치로 오인되지 않는지,
 주입한 급등·급락·휴무일·반품·중복·0원 단가 탐지, HTML 이스케이프(XSS), CLI 종료 코드(정상 0 / 오류 2).
 
-## 한계
+## 제한사항
 
 - 매출 = 수량 × 단가로 계산합니다. 할인·부가세·결제수단별 정산은 다루지 않습니다.
 - 데이터가 5일 미만이면 이상치 탐지를 건너뜁니다(기준선을 만들 수 없음).
-- 대용량(수십만 행 이상)에는 pandas나 DB 집계가 더 적합합니다. 이 툴은 “엑셀 한 장” 규모에 맞춰져 있습니다.
+- 대용량(수십만 행 이상)에는 pandas나 DB 집계가 더 적합합니다. 이 툴은 엑셀 한 장 규모에 맞춰져 있습니다.
 
 ## 라이선스
 
@@ -186,7 +189,7 @@ MIT © eunbino
 
 A dependency-free Python CLI that turns a sales CSV/JSON export into a readable report:
 KPIs, per-store and per-category breakdowns, top products, a weekday profile, and anomaly
-detection using a weekday-median baseline with a robust (MAD-based) z-score, plus row-level
+detection using a weekday-median baseline with a robust MAD-based z-score, plus row-level
 checks for returns, zero prices, duplicates and unreadable rows. Output is Markdown or a
 single self-contained HTML file with an inline SVG chart. 40 pytest tests cover parsing,
 aggregation, detection and the CLI. The dataset and shop are fictional demo content.
